@@ -1,0 +1,82 @@
+<div class="container">
+  <h1>To-Do Application</h1>
+  <hr />
+  <form class="mt-5" (ngSubmit)="onSubmit(taskForm)" #taskForm="ngForm">
+    <div class="form-group">
+      <input
+        name="task"
+        type="text"
+        class="form-control"
+        id="task"
+        placeholder="Enter Task"
+        ngModel="task"
+        required
+      />
+      <small *ngIf="taskForm.invalid && taskForm.dirty" id="emailHelp" class="form-text text-danger"
+        >Required Field</small
+      >
+    </div>
+
+    <button [disabled]="taskForm.invalid" id="submitbtn" type="submit" class="btn btn-primary">
+      Submit
+    </button>
+  </form>
+
+  <hr />
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Task</th>
+        <th scope="col">Completed</th>
+        <th scope="col">Delete</th>
+        <th scope="col">Edit</th>
+        <th scope="col">Save</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of taskArray; index as i">
+        <td class="vertical-middle">
+          <input
+            #taskInput
+            type="text"
+            class="form-control"
+            id="taskInTable"
+            value="{{ t.taskName }}"
+            [readonly]="!t.isEditable"
+            [ngClass]="{ 'edit': t.isEditable, 'not-edit': t.isEditable, 'crossed': t.isCompleted }"
+          />
+        </td>
+        <td class="vertical-middle">
+          <input
+            (change)="onCheck(i)"
+            name="task"
+            class="d-flex justify-content-center align-items-center w-30"
+            id="myCheckbox"
+            type="checkbox"
+            aria-label="Checkbox for following text input"
+          />
+        </td>
+        <td class="vertical-middle">
+          <button class="btn btn-danger btn-small" (click)="onDelete(i)">Delete</button>
+        </td>
+
+        <td class="vertical-middle">
+          <button class="btn btn-primary btn-small" (click)="onEdit(i)" [disabled]="t.isEditable">
+            Edit
+          </button>
+        </td>
+
+        <td class="vertical-middle">
+          <button
+            class="btn btn-warning btn-small"
+            (click)="onSave(i, taskInput.value)"
+            [disabled]="!t.isEditable"
+          >
+            Save
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
